@@ -1,0 +1,10 @@
+<div class="input-container">
+  <input
+    type="text"
+    [(ngModel)]="taskTitle"
+    (keypress)="onKeyPress($event)"
+    placeholder="Enter a new task..."
+    class="task-input"
+  />
+  <button (click)="addTask()" class="add-button">Add Task</button>
+</div>

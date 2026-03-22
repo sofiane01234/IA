@@ -1,0 +1,19 @@
+<div class="task-list-container">
+  <div *ngIf="((tasks$ | async) || []).length === 0" class="no-tasks">
+    <p>No tasks yet. Add one to get started!</p>
+  </div>
+  <ul class="task-list" *ngIf="((tasks$ | async) || []).length > 0">
+    <li *ngFor="let task of (tasks$ | async)" class="task-item" [class.completed]="task.completed">
+      <div class="task-content">
+        <input
+          type="checkbox"
+          [checked]="task.completed"
+          (change)="toggleCompletion(task.id)"
+          class="task-checkbox"
+        />
+        <span class="task-title">{{ task.title }}</span>
+      </div>
+      <button (click)="deleteTask(task.id)" class="delete-button">Delete</button>
+    </li>
+  </ul>
+</div>
